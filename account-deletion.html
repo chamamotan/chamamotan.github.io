@@ -472,7 +472,8 @@
 						<p>
 							Lone Chronicle uses guest accounts only. You can delete your account in the game from
 							Settings &rarr; <strong>Delete Account</strong>. If you cannot use that option, please
-							request deletion by email.
+							request deletion by email. From version 1.0.2, if the game is locked for a move to a new phone,
+							cancel the move first, or use <strong>Contact Us</strong> on the lock screen when it is shown.
 						</p>
 
 						<h4>Email subject line</h4>
@@ -481,8 +482,8 @@
 						<h4>What to include</h4>
 						<p>
 							Your user ID, shown as <strong>My ID</strong> in the game's Settings &rarr;
-							<strong>Data Recovery</strong> screen. You can send the request from any email address.
-							If you write to us from Settings &rarr; <strong>Contact Us</strong> in the game, your user ID
+							<strong>Data Recovery</strong> screen (from version 1.0.2, also in Data Recovery on the title screen).
+							You can send the request from any email address. If you write to us from Settings &rarr; <strong>Contact Us</strong> in the game, your user ID
 							is added to the email automatically; change the subject line to the one above.
 						</p>
 
@@ -500,15 +501,20 @@
 								<strong>Server mail</strong> (stored in Cloud Firestore): mail sent to your
 								account and whether it was received.
 							</li>
-							<li>
-								<strong>Data recovery codes</strong> (stored in Cloud Firestore): any data
-								recovery code we issued for you, including the copy of game data stored with it.
-							</li>
 						</ul>
 						<p>
 							When you delete your account from the game's settings screen, the game data saved on
 							your device is deleted as well. If you request deletion by email, the game data on your
-							device is removed when you uninstall the app.
+							device is removed when you uninstall the app. Copies in your own Google or Apple device
+							backup are not affected; you can delete them in that service.
+						</p>
+						<p>
+							From version 1.0.2, completing a move to a new phone with a transfer code also deletes the
+							old phone's account, backup, mail and saved game data the next time that phone connects.
+							Your data continues under a new user ID on the new phone. An old copy restored from a device backup
+							is only locked, and our server refuses new backups under a user ID that has been moved. If the copy was
+							restored under a new user ID, a backup it uploads from an earlier version, or before it learns of the
+							move, is kept until you ask us to delete it or the Service ends.
 						</p>
 
 						<h4>Data that is retained</h4>
@@ -519,9 +525,28 @@
 								Protection in Electronic Commerce, and then deleted.
 							</li>
 							<li>
-								<strong>Analytics data</strong> collected by Firebase Analytics is not removed by
-								account deletion. It expires and is deleted automatically after 14 months, in line
-								with the data retention settings of this game's Firebase project.
+								<strong>Data recovery codes</strong> (code, user IDs, times, support note and the copy of game
+								data): deleted within 30 days after the code is used or expires (normally 14 days after issue).
+								You can ask us by email to delete them sooner.
+							</li>
+							<li>
+								<strong>Device transfer copies</strong> (from version 1.0.2): the copy of game data made for a
+								move is deleted right away if you cancel in the game, and otherwise within 30 days after the move
+								is completed or the code expires. A move that the
+								new phone started but did not complete keeps its copy until it is completed, you ask us to
+								cancel or delete it, or the Service ends. You can ask us by email to delete copies sooner.
+							</li>
+							<li>
+								<strong>Device transfer records</strong> (codes, user IDs, times, status and moved-account records,
+								without game data; from version 1.0.2, and in any version for moves with a recovery code): kept until
+								the Service ends to prevent codes and moved data from being reused. A moved-account record is
+								deleted earlier if we unlock the account. You can ask us by email to delete them;
+								we will do so unless they are still needed for that purpose.
+							</li>
+							<li>
+								<strong>Analytics data</strong> collected by Firebase Analytics, which is linked to your user ID,
+								is not removed by account deletion. It expires and is deleted automatically after 14 months, in
+								line with the data retention settings of this game's Firebase project.
 							</li>
 						</ul>
 					</div>
