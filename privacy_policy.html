@@ -218,7 +218,7 @@
 						<p>
 							How PLUMERIA Inc. handles personal information in all of the games and apps it publishes.
 						</p>
-						<p class="meta">Effective date: November 30, 2026</p>
+						<p class="meta">Effective date: December 10, 2026</p>
 					</div>
 				</section>
 
@@ -297,6 +297,12 @@
 											<td>When you create or enter a transfer code (from version 1.0.2), and when data is restored to another device with a recovery code or we lock a moved account (any version)</td>
 										</tr>
 										<tr>
+											<td>Transfer codes (Wordcarver)</td>
+											<td>Code, user ID of the account that made it and of the account that used it, a copy of the game data, a summary of characters and levels, times of creation, use and expiry, and the time and code of the account&rsquo;s latest transfer code</td>
+											<td>Moving your data to another device, preventing too frequent codes</td>
+											<td>When you create or enter a transfer code</td>
+										</tr>
+										<tr>
 											<td>Purchase records</td>
 											<td>User ID, product ID, transaction ID, store order number, displayed price and currency, platform, app version, purchase time</td>
 											<td>Delivering and restoring purchases, handling payment and refund questions, preventing fraud</td>
@@ -310,9 +316,15 @@
 										</tr>
 										<tr>
 											<td>Usage statistics</td>
-											<td>App instance ID, user ID (in some games, including Lone Chronicle, Zeroth, Grand Tour and &ldquo;Wizard, Anyway!&rdquo;), device model, OS and version, language, country/region (approximate location), app version, in-game events (character creation, level up, boss defeated, run results, shop opened, purchase, ad reward, etc.)</td>
+											<td>App instance ID, user ID (in some games, including Wordcarver, Lone Chronicle, Zeroth, Grand Tour and &ldquo;Wizard, Anyway!&rdquo;), device model, OS and version, language, country/region (approximate location), app version, in-game events (character creation, level up, boss defeated, run results, shop opened, purchase, ad reward, etc.)</td>
 											<td>Improving the Service and analyzing usage</td>
 											<td>Collected automatically (Google Analytics for Firebase)</td>
+										</tr>
+										<tr>
+											<td>App integrity (Lone Chronicle from version 1.0.2, Wordcarver from version 1.0.1)</td>
+											<td>App integrity token created on your device by Google Play Integrity (Android) or Apple App Attest (iOS), app and SDK version</td>
+											<td>Checking that requests to our server come from a genuine, unmodified copy of the app; preventing fraud</td>
+											<td>Collected automatically when the app connects to our server (Firebase App Check)</td>
 										</tr>
 										<tr>
 											<td>Advertising</td>
@@ -355,7 +367,7 @@
 										except where this section says otherwise.
 									</li>
 									<li>
-										<strong>Data recovery codes, including the copy of game data</strong>: in Lone Chronicle, deleted within
+										<strong>Data recovery codes, including the copy of game data</strong>: in Lone Chronicle and Wordcarver, deleted within
 										30 days after the code is used or expires (codes normally expire 14 days after issue). In other games, kept
 										no longer than until you ask us to delete them or the Service ends. Deleting your account in a game does not
 										delete them; you can ask us by email to delete them sooner.
@@ -368,6 +380,12 @@
 										can ask us by email to delete them sooner.
 									</li>
 									<li>
+										<strong>Transfer codes</strong> (Wordcarver): a code is valid for 24 hours. The code and its copy of game data are
+										deleted when you delete the account that made it, and otherwise within 30 days after the code is used or expires.
+										The time and code of your latest transfer code are deleted with your account, and otherwise within 30 days after
+										the code was made.
+									</li>
+									<li>
 										<strong>The account you moved from</strong> (Lone Chronicle): when a move made with a transfer code is completed, its user
 										ID in Firebase Authentication, server mail and game data backup are deleted the next time the old device
 										connects. If it does not connect, the backup is deleted within 30 days, and the rest is kept until the
@@ -376,6 +394,8 @@
 										restored from a device backup is also only locked (from version 1.0.2), and our server refuses new backups
 										under a user ID that has been moved. If the old copy was restored under a new user ID, a backup it uploads
 										from an earlier version, or before it learns of the move, is kept until you ask us to delete it or the Service ends.
+										In Wordcarver, a transfer code or a recovery code copies your data to the new device&rsquo;s account; the old
+										device&rsquo;s account is neither deleted nor locked, so delete it on that device if you no longer use it.
 									</li>
 									<li>
 										<strong>Device transfer records</strong> (Lone Chronicle: codes, user IDs, times, status and
@@ -391,6 +411,10 @@
 									<li><strong>Support records</strong>: 3 years, as required by the same Act.</li>
 									<li>
 										<strong>Usage statistics</strong>: deleted after 14 months under our Google Analytics retention setting.
+									</li>
+									<li>
+										<strong>App integrity tokens</strong>: not stored by us; Firebase checks each token when it arrives, and Google
+										and Apple keep their own records as set out in their policies.
 									</li>
 									<li>
 										<strong>Advertising and error information</strong>: as set out in each provider&rsquo;s policy
@@ -424,12 +448,12 @@
 										</tr>
 										<tr>
 											<td>
-												Google LLC<br />(Firebase Authentication, Cloud Firestore, Realtime Database, Google Analytics, Crashlytics, Remote Config)<br />
+												Google LLC<br />(Firebase Authentication, Cloud Firestore, Realtime Database, Google Analytics, Crashlytics, Remote Config, App Check)<br />
 												<a href="https://firebase.google.com/support/privacy">Privacy information</a>
 											</td>
-											<td>Guest and Google sign-in; storing backups, recovery codes, device transfer data, purchase records and mail; usage statistics; crash reports; game settings</td>
+											<td>Guest and Google sign-in; storing backups, recovery codes, device transfer data, purchase records and mail; usage statistics; crash reports; game settings; checking app integrity</td>
 											<td>United States, Republic of Korea or other countries with Google data centers (the database location is chosen per game)</td>
-											<td>Identification, account, backup, recovery, device transfer, purchase, mail, usage, error and game settings items in section 1</td>
+											<td>Identification, account, backup, recovery, device transfer, purchase, mail, usage, error, game settings and app integrity items in section 1</td>
 											<td>Sent over the network while you use the app</td>
 											<td>As in section 2</td>
 										</tr>
@@ -462,6 +486,14 @@
 											<td>Payment details (collected by each store directly)</td>
 											<td>When you buy</td>
 											<td>Per each store&rsquo;s policy</td>
+										</tr>
+										<tr>
+											<td>Apple Inc., Google LLC<br />(App Attest, Play Integrity)</td>
+											<td>Creating the app integrity token on your device</td>
+											<td>United States and others</td>
+											<td>Information about the app and device that each company checks to create the token</td>
+											<td>When the app connects to our server</td>
+											<td>Per each company&rsquo;s policy</td>
 										</tr>
 									</table>
 								</div>
@@ -504,10 +536,10 @@
 									<li>We act on your request within 10 days of receiving it and reply to let you know the result.</li>
 									<li>
 										When you delete your account, we delete your user ID, account information, game data backup and server
-										mail. Purchase records that the law requires us to keep are stored separately for the period in
+										mail, and in Wordcarver also the transfer codes you made. Purchase records that the law requires us to keep are stored separately for the period in
 										section 2 and then deleted. Recovery codes, device transfer copies and device transfer records are kept
 										as set out in section 2. Usage statistics, which some games (including
-										Lone Chronicle, Zeroth, Grand Tour and &ldquo;Wizard, Anyway!&rdquo;) link to your user ID, are not removed by account deletion and expire as set out in section 2.
+										Wordcarver, Lone Chronicle, Zeroth, Grand Tour and &ldquo;Wizard, Anyway!&rdquo;) link to your user ID, are not removed by account deletion and expire as set out in section 2.
 									</li>
 									<li>
 										Uninstalling the app deletes the game data on your device, but not the data on our servers or any copy
@@ -524,7 +556,7 @@
 								<p>
 									The apps do not use web cookies. They use the Firebase app instance ID and your device&rsquo;s
 									advertising ID for usage statistics and ads. See section 4 for how to opt out.
-									Some games (including Lone Chronicle) check the current time by connecting to google.com, apple.com
+									Some games (including Lone Chronicle and Wordcarver) check the current time by connecting to google.com, apple.com
 									or microsoft.com, which receive your IP address as with any internet connection.
 								</p>
 							</section>
@@ -547,7 +579,8 @@
 										gives whoever holds it access to that code&rsquo;s data and, in Lone Chronicle, whether an account was moved can be checked
 										with its user ID (so keep both private); administrative access limited to as few people as possible
 									</li>
-									<li>Tamper checks on game data stored on the device</li>
+									<li>Tamper checks on game data stored on the device (in some games)</li>
+									<li>App integrity checks on requests to our server (in some games; Firebase App Check)</li>
 								</ul>
 							</section>
 
@@ -575,10 +608,11 @@
 									Changes that are unfavorable to you will be announced at least 7 days before they take effect.
 								</p>
 								<p>
-									This version (effective November 30, 2026) adds Lone Chronicle device transfer and data recovery codes, with their retention periods,
-									and corrects the descriptions of account deletion, usage statistics, backup, purchase and support data,
-									device backups, time checks and access rules. Until it takes effect, the
-									<a href="privacy_policy_2026-11-22.html">previous version (effective November 22, 2026)</a> applies.
+									This version (effective December 10, 2026) adds Wordcarver: its transfer codes and their retention, the
+									retention of its data recovery codes, what happens to the old device&rsquo;s account after a move, and its use of
+									user IDs in usage statistics and of time checks. It also adds app integrity checks (Firebase App Check with Google
+									Play Integrity and Apple App Attest) and notes that device tamper checks are used in some games only. Until it takes
+									effect, the <a href="privacy_policy_2026-11-30.html">previous version (effective November 30, 2026)</a> applies.
 								</p>
 							</section>
 						</article>
