@@ -550,6 +550,77 @@
 							</li>
 						</ul>
 					</div>
+
+					<div class="card" id="wordcarver">
+						<h3>Wordcarver</h3>
+						<p>
+							Wordcarver uses guest accounts only. You can delete your account in the game from
+							Settings &rarr; <strong>Account</strong> &rarr; <strong>Delete Account</strong>. If you cannot use
+							that option, please request deletion by email.
+						</p>
+
+						<h4>Email subject line</h4>
+						<p><code>[Wordcarver] Account Deletion Request</code></p>
+
+						<h4>What to include</h4>
+						<p>
+							Your user ID, shown as <strong>My ID</strong> in the game's Settings &rarr; <strong>Account</strong>
+							&rarr; <strong>Data Recovery</strong> screen (also in Data Recovery on the title screen).
+							You can send the request from any email address. If you write to us from Settings &rarr;
+							<strong>Info</strong> &rarr; <strong>Contact Us</strong> in the game, your user ID is added to the
+							email automatically; change the subject line to the one above.
+						</p>
+
+						<h4>Data that is deleted</h4>
+						<ul>
+							<li>
+								<strong>Account information</strong> (stored in Firebase Authentication):
+								anonymous user ID.
+							</li>
+							<li>
+								<strong>Game data backup</strong> (stored in Cloud Firestore): the copy of your game
+								data that the game backs up to our server for data recovery.
+							</li>
+							<li>
+								<strong>Server mail</strong> (stored in Cloud Firestore): mail sent to your
+								account and whether it was received.
+							</li>
+							<li>
+								<strong>Transfer codes</strong> (stored in Cloud Firestore): codes you made to move to a
+								new device, including the copy of game data stored with them, and the time of your last code.
+							</li>
+						</ul>
+						<p>
+							When you delete your account from the game's settings screen, the game data saved on
+							your device is deleted as well. If you request deletion by email, the game data on your
+							device is removed when you uninstall the app. Copies in your own Google or Apple device
+							backup are not affected; you can delete them in that service.
+						</p>
+						<p>
+							Moving to a new device with a transfer code or a recovery code copies your game data to the new
+							device's account and does not delete the old device's account. Each device has its own user ID,
+							so delete the account on each device you no longer use.
+						</p>
+
+						<h4>Data that is retained</h4>
+						<ul>
+							<li>
+								<strong>Purchase records</strong> (product ID, transaction ID, order ID, price, platform,
+								app version, purchase time): kept for 5 years, as required by the Korean Act on Consumer
+								Protection in Electronic Commerce, and then deleted.
+							</li>
+							<li>
+								<strong>Data recovery codes</strong> (code, user IDs, times, support note and the copy of game
+								data): deleted within 30 days after the code is used or expires (normally 14 days after issue).
+								You can ask us by email to delete them sooner.
+							</li>
+							<li>
+								<strong>Analytics data</strong> collected by Firebase Analytics, which is linked to your user ID,
+								is not removed by account deletion. It expires and is deleted automatically after 14 months, in
+								line with the data retention settings of this game's Firebase project.
+							</li>
+						</ul>
+					</div>
 				</div>
 			</section>
 		</main>
