@@ -218,7 +218,7 @@
 						<p>
 							How PLUMERIA Inc. handles personal information in all of the games and apps it publishes.
 						</p>
-						<p class="meta">Effective date: December 10, 2026</p>
+						<p class="meta">Effective date: January 1, 2027</p>
 					</div>
 				</section>
 
@@ -232,11 +232,12 @@
 							<p>
 								You can play without signing up: when you first launch a game, a random anonymous user ID
 								(a guest account) is created automatically, and we do not ask for your name, email address
-								or phone number. Some games (currently Come On Zombie) also let you sign in with your Google
-								account; if you do, we receive that Google account&rsquo;s email address and account ID.
+								or phone number. Some games also let you sign in with your Google or Apple account, or link one to your
+								guest account (currently Come On Zombie, and Lone Chronicle from version 1.0.6). This is optional; if you
+								do, we receive the account details listed in section 1 from Google or Apple.
 							</p>
 							<p>
-								Some features below (Google sign-in, data backup, device transfer, server mail, etc.) are not offered in every game.
+								Some features below (Google or Apple sign-in, data backup, device transfer, server mail, etc.) are not offered in every game.
 							</p>
 
 							<nav class="toc" aria-label="Contents">
@@ -273,16 +274,28 @@
 											<td>Created automatically on first launch</td>
 										</tr>
 										<tr>
-											<td>Account (games with Google sign-in only)</td>
-											<td>Google account ID, email address</td>
-											<td>Signing in, restoring your account on another device, verifying account deletion requests</td>
-											<td>When you choose to sign in with Google</td>
+											<td>Account (games with Google or Apple sign-in only)</td>
+											<td>Google: account ID, email address, name and the web address of your profile picture. Apple: account ID and, if Apple passes them on, your name and email address (or the relay address Apple creates when you hide yours)</td>
+											<td>Signing in or linking your account, restoring your data on another device, confirming that it is you before an account is deleted, answering support and deletion requests</td>
+											<td>When you choose to sign in with, or link, a Google or Apple account</td>
+										</tr>
+										<tr>
+											<td>Sign-in security</td>
+											<td>IP address, app and device information sent with sign-in requests</td>
+											<td>Protecting accounts and preventing abuse</td>
+											<td>Collected automatically when the app signs in, including as a guest (Firebase Authentication, and Google or Apple if you use their sign-in)</td>
 										</tr>
 										<tr>
 											<td>Game data backup</td>
-											<td>Game progress (characters, items, store transaction IDs of delivered purchases, etc.), a summary of characters and levels, platform, app version and backup time</td>
+											<td>Game progress (characters, items, store transaction IDs of delivered purchases, etc.), a summary of characters and levels, platform, app version and backup time; in Lone Chronicle, for a linked account, also the installation ID described in the next row</td>
 											<td>Restoring your data after changing or reinstalling a device</td>
-											<td>Sent automatically while you play</td>
+											<td>Sent automatically while you play (more often when an account is linked)</td>
+										</tr>
+										<tr>
+											<td>Linked-account records (Lone Chronicle from version 1.0.6)</td>
+											<td>A random ID created for this installation of the game, which installation is using the account and since when, the time of the last device change, and one previous backup</td>
+											<td>Letting one device at a time use the account, limiting how often the device can be changed, preventing duplication of game data, recovering your data if the wrong save was chosen</td>
+											<td>When you link an account, load it on another device or take it back; the previous backup is kept when you replace the account&rsquo;s data with the data on your device</td>
 										</tr>
 										<tr>
 											<td>Data recovery codes</td>
@@ -294,7 +307,7 @@
 											<td>Device transfer and moved-account records (Lone Chronicle)</td>
 											<td>Code, user IDs of the sending and receiving accounts, a copy of the game data, times and status of the move, a record that the account was moved</td>
 											<td>Moving your data to another device, recovering from a failed move, preventing duplication of game data and too frequent moves</td>
-											<td>When you create or enter a transfer code (from version 1.0.2), and when data is restored to another device with a recovery code or we lock a moved account (any version)</td>
+											<td>When you create or enter a transfer code (versions 1.0.2 to 1.0.5), and when data is restored to another device with a recovery code or we lock a moved account (any version)</td>
 										</tr>
 										<tr>
 											<td>Transfer codes (Wordcarver)</td>
@@ -356,15 +369,34 @@
 									Payments are processed by the Apple App Store and Google Play. We never receive your card number
 									or other payment details.
 								</p>
+								<p>
+									We use the name, email address, profile picture address and account ID we receive from Google or Apple only
+									for the purposes in the table above. We do not use them for advertising or usage statistics, and we do not
+									sell them. Lone Chronicle shows part of the linked email address so that you can recognize the account, and
+									does not use the name or the profile picture.
+								</p>
 							</section>
 
 							<section class="policy-section" id="retention">
 								<h2>2. Retention and deletion</h2>
 								<ul>
 									<li>
-										<strong>User ID, account information, game data backup, server mail</strong>: kept until you
+										<strong>User ID, account information, game data backup, linked-account records (including the previous
+										backup), server mail</strong>: kept until you
 										delete your account or ask us to delete them, or until the Service ends, then deleted without delay,
-										except where this section says otherwise.
+										except where this section says otherwise. A previous backup is also replaced when a newer one takes its place.
+									</li>
+									<li>
+										<strong>Guest account left behind when you change to a linked account</strong> (Lone Chronicle from version
+										1.0.6): if a device was playing as a guest and you change it to a linked account from the title screen, the
+										guest account&rsquo;s user ID, last backup and any server mail are not deleted, so that we can help if the
+										wrong data was chosen. They are kept until you ask us to delete them or the Service ends. If you sign in with a Google or Apple
+										account that has no saved game, the empty account created by that sign-in is deleted right away, or the
+										next time you sign in there with the same account if that fails.
+									</li>
+									<li>
+										<strong>Sign-in security information</strong>: IP addresses are kept by Firebase Authentication for a few
+										weeks. Google and Apple keep their own records as set out in their policies.
 									</li>
 									<li>
 										<strong>Data recovery codes, including the copy of game data</strong>: in Lone Chronicle and Wordcarver, deleted within
@@ -373,7 +405,7 @@
 										delete them; you can ask us by email to delete them sooner.
 									</li>
 									<li>
-										<strong>Device transfer copies</strong> (Lone Chronicle): deleted right away when you cancel in the game, and otherwise
+										<strong>Device transfer copies</strong> (Lone Chronicle versions 1.0.2 to 1.0.5): deleted right away when you cancel in the game, and otherwise
 										within 30 days after the move is completed or the code expires. If the receiving device has started but
 										not completed a move, the copy is kept until the move is completed, you ask us to cancel or delete it,
 										or the Service ends. Completed copies remain for the period above even if you delete your account; you
@@ -451,9 +483,9 @@
 												Google LLC<br />(Firebase Authentication, Cloud Firestore, Realtime Database, Google Analytics, Crashlytics, Remote Config, App Check)<br />
 												<a href="https://firebase.google.com/support/privacy">Privacy information</a>
 											</td>
-											<td>Guest and Google sign-in; storing backups, recovery codes, device transfer data, purchase records and mail; usage statistics; crash reports; game settings; checking app integrity</td>
+											<td>Guest, Google and Apple sign-in; storing backups, linked-account records, recovery codes, device transfer data, purchase records and mail; usage statistics; crash reports; game settings; checking app integrity</td>
 											<td>United States, Republic of Korea or other countries with Google data centers (the database location is chosen per game)</td>
-											<td>Identification, account, backup, recovery, device transfer, purchase, mail, usage, error, game settings and app integrity items in section 1</td>
+											<td>Identification, account, sign-in security, backup, linked-account, recovery, device transfer, purchase, mail, usage, error, game settings and app integrity items in section 1</td>
 											<td>Sent over the network while you use the app</td>
 											<td>As in section 2</td>
 										</tr>
@@ -495,12 +527,37 @@
 											<td>When the app connects to our server</td>
 											<td>Per each company&rsquo;s policy</td>
 										</tr>
+										<tr>
+											<td>
+												Google LLC, Apple Inc.<br />(Sign in with Google, Sign in with Apple)<br />
+												<a href="https://policies.google.com/privacy">Google</a> &middot;
+												<a href="https://www.apple.com/legal/privacy/">Apple</a>
+											</td>
+											<td>Confirming your Google or Apple account</td>
+											<td>United States and others</td>
+											<td>The account you choose, the fact that you use it with the game, IP address and device information</td>
+											<td>When you sign in, link an account, or confirm your account before deleting it</td>
+											<td>Per each company&rsquo;s policy</td>
+										</tr>
+										<tr>
+											<td>
+												Apple Inc.<br />(Game Center; Lone Chronicle on iPhone and iPad from version 1.0.6)<br />
+												<a href="https://www.apple.com/legal/privacy/">Privacy Policy</a>
+											</td>
+											<td>Showing your achievements in Game Center</td>
+											<td>United States and others</td>
+											<td>Achievement progress, recorded by Apple under your Game Center account (the game does not read your Game Center name or ID)</td>
+											<td>While you play, if you are signed in to Game Center</td>
+											<td>Per Apple&rsquo;s policy</td>
+										</tr>
 									</table>
 								</div>
 								<p>
 									<strong>If you do not want your information transferred</strong>, you can play with the network
 									turned off; sign-in, backup and restore, device transfer, purchases, server mail and rewarded ads will
-									then be unavailable. A game locked for a device transfer needs a connection to be unlocked.
+									then be unavailable. A game that is locked, for a device transfer or because its linked account is used
+									on another device, needs a connection to be unlocked. If you do not want Google or Apple account
+									information to be sent, play as a guest and do not sign in or link an account.
 								</p>
 								<p>
 									You can opt out of personalized ads with <strong>Privacy settings</strong> in the game&rsquo;s settings
@@ -522,7 +579,15 @@
 										<a href="account-deletion.html">Account Deletion</a> page. In short:
 										<ul>
 											<li>
-												<strong>Signed in with Google</strong>: email us from that Google account&rsquo;s email address
+												<strong>Lone Chronicle, linked to a Google or Apple account</strong> (from version 1.0.6): use Delete
+												Account in the game&rsquo;s settings screen and sign in again with the linked account. If you no longer have
+												the game, email us as described on the Account Deletion page.
+											</li>
+											<li>
+												<strong>Other games, signed in with Google or Apple</strong>: use the account deletion option in the
+												game&rsquo;s settings screen. If you cannot use it, email us from that account&rsquo;s email address
+												(if you hid your email address from the game with Apple, also include the relay address shown in your
+												Apple Account settings)
 												with the subject <code>[Game Name] Account Deletion Request</code>.
 											</li>
 											<li>
@@ -535,17 +600,25 @@
 									</li>
 									<li>We act on your request within 10 days of receiving it and reply to let you know the result.</li>
 									<li>
-										When you delete your account, we delete your user ID, account information, game data backup and server
-										mail, and in Wordcarver also the transfer codes you made. Purchase records that the law requires us to keep are stored separately for the period in
+										When you delete your account, we delete your user ID, account information, game data backup, linked-account
+										records and server mail, and in Wordcarver also the transfer codes you made. Purchase records that the law requires us to keep are stored separately for the period in
 										section 2 and then deleted. Recovery codes, device transfer copies and device transfer records are kept
 										as set out in section 2. Usage statistics, which some games (including
 										Wordcarver, Lone Chronicle, Zeroth, Grand Tour and &ldquo;Wizard, Anyway!&rdquo;) link to your user ID, are not removed by account deletion and expire as set out in section 2.
 									</li>
 									<li>
+										Deleting a linked Lone Chronicle account deletes it for every device that used it. The other devices are locked
+										the next time they connect, and the game data saved on them stays there until you choose to start over or
+										uninstall the app. When you delete an account linked to Apple in the game, the game also asks Apple to end
+										its Sign in with Apple connection. You can check or remove the game&rsquo;s connection yourself at any time in
+										your Google Account or Apple Account settings; removing it there does not delete the data on our servers.
+									</li>
+									<li>
 										Uninstalling the app deletes the game data on your device, but not the data on our servers or any copy
 										in your own Google or Apple device backup, which we cannot access or delete. For a
 										guest account, request deletion before uninstalling or keep a note of your user ID: once the app is
-										removed, we cannot tell which guest account was yours.
+										removed, we cannot tell which guest account was yours. If you linked an account in Lone Chronicle, the data
+										on our servers stays and you can load it again after reinstalling.
 									</li>
 									<li>A legal guardian of a child under 14 may make the same requests.</li>
 								</ul>
@@ -579,6 +652,7 @@
 										gives whoever holds it access to that code&rsquo;s data and, in Lone Chronicle, whether an account was moved can be checked
 										with its user ID (so keep both private); administrative access limited to as few people as possible
 									</li>
+									<li>In Lone Chronicle, only the device that is using a linked account can replace that account&rsquo;s backup</li>
 									<li>Tamper checks on game data stored on the device (in some games)</li>
 									<li>App integrity checks on requests to our server (in some games; Firebase App Check)</li>
 								</ul>
@@ -608,11 +682,13 @@
 									Changes that are unfavorable to you will be announced at least 7 days before they take effect.
 								</p>
 								<p>
-									This version (effective December 10, 2026) adds Wordcarver: its transfer codes and their retention, the
-									retention of its data recovery codes, what happens to the old device&rsquo;s account after a move, and its use of
-									user IDs in usage statistics and of time checks. It also adds app integrity checks (Firebase App Check with Google
-									Play Integrity and Apple App Attest) and notes that device tamper checks are used in some games only. Until it takes
-									effect, the <a href="privacy_policy_2026-11-30.html">previous version (effective November 30, 2026)</a> applies.
+									This version (effective January 1, 2027) adds Google and Apple account linking in Lone Chronicle from version
+									1.0.6: the account information received, linked-account records and the previous backup, what happens to other
+									devices and to a guest account left behind, and how a linked account is deleted. Transfer codes in Lone
+									Chronicle end with version 1.0.5. It adds Apple Game Center, which receives achievement progress from Lone Chronicle on
+									iPhone and iPad from version 1.0.6. It also states more fully what Google and Apple sign-in provide in all games
+									(including Apple sign-in, names and profile picture addresses) and that sign-in requests include an IP address.
+									Until it takes effect, the <a href="privacy_policy_2026-12-10.html">previous version (effective December 10, 2026)</a> applies.
 								</p>
 							</section>
 						</article>
